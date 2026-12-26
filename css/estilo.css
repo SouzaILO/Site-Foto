@@ -6,6 +6,7 @@
 .menu__nome { font-weight: 600; font-size: 17px; line-height: 1.1; letter-spacing: -0.01em; }
 .menu nav { display: grid; justify-items: start; margin-top: 28px; font-size: 16px; }
 .menu nav a, .menu nav button { padding: 6px 0; }
+.menu .curto { display: none; } /* no celular o menu diz só Contato */
 .menu .btn { order: 3; margin-top: 16px; padding: 0 14px; }
 .menu .chave { order: 2; margin-top: 18px; }
 main, .rodape { margin-left: var(--lado); }
@@ -64,6 +65,7 @@ h3 { font-weight: 500; }
   :root { --topo: 96px; }
   .tela { min-height: calc(100svh - var(--topo)); scroll-margin-top: var(--topo); padding-top: 20px; }
   .menu { position: sticky; inset: 0 auto auto 0; width: 100%; height: var(--topo); flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; justify-content: space-between; padding: 0 var(--pad); background: var(--bg); }
+  .menu .longo { display: none; } .menu .curto { display: inline; }
   .menu .btn { order: 1; margin: 0; } .menu .chave { order: 0; margin: 0 0 0 auto; } .menu { column-gap: 14px; } .menu nav { order: 2; display: flex; justify-content: space-between; width: 100%; margin: 0; font-size: clamp(13px, 3.9vw, 16px); }
   main, .rodape { margin-left: 0; }
   .tela, .arquivo, .rodape { padding-left: var(--pad); }
