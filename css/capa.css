@@ -1,0 +1,16 @@
+/* Abertura: o nome atravessa a foto. Tudo é medido pela largura da foto, então fica igual em qualquer tela.
+   São duas cópias do nome: uma atrás da foto, na cor do texto, e outra clara, recortada dentro da foto. */
+.capa { --alto: calc(100svh - var(--topo, 0px)); position: relative; display: grid; place-items: center; min-height: var(--alto); padding: var(--pad) 0; overflow: hidden; }
+.capa__foto { position: relative; width: min(74%, calc((var(--alto) - 2 * var(--pad)) * 2 / 3)); container-type: inline-size; }
+.capa__foto .foto { aspect-ratio: 2 / 3; z-index: 1; }
+.capa__sobre { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.nome { position: absolute; top: var(--nome-y, 50%); left: -13cqw; right: -15cqw; display: flex; justify-content: space-between; transform: translateY(-50%); color: var(--fg); font: 300 22cqw/0.8 'Newsreader', Georgia, serif; letter-spacing: -0.055em; white-space: nowrap; pointer-events: none; }
+.capa__sobre .nome { color: #f5f4f2; }
+.capa > p { position: absolute; left: var(--pad); bottom: var(--pad); max-width: 10em; font-size: clamp(17px, 1.4vw, 24px); line-height: 1.2; }
+.menu__nome { transition: opacity 0.25s, visibility 0.25s; }
+.na-capa .menu__nome { opacity: 0; visibility: hidden; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .capa { align-content: center; gap: 18px; }
+  .capa > p { position: static; max-width: none; text-align: center; }
+  .capa__foto { width: min(74%, calc((var(--alto) - 2 * var(--pad) - 60px) * 2 / 3)); }
+}

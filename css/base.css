@@ -1,0 +1,58 @@
+/* base das opções 1 a 4: cada opção define cores, fonte e layout no próprio estilo.css */
+:root { --bg: #060606; --fg: #f3f2f0; --dim: #a6a4a0; --linha: #383735; --vazio: #141414; color-scheme: dark; }
+html[data-modo='claro'] { --bg: #fff; --fg: #0b0b0b; --dim: #5f5e5c; --linha: #d2d1cf; --vazio: #ededec; color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; font-weight: inherit; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); font: 500 15px/1 var(--font); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
+.btn:hover { background: transparent; color: var(--fg); }
+.menu nav a, .menu nav button { color: var(--dim); transition: color 0.2s; }
+.menu nav a:hover, .menu nav button:hover, .menu nav a.is-on { color: var(--fg); }
+
+.foto { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--vazio); color: inherit; font: inherit; cursor: zoom-in; overflow: hidden; }
+.foto[style*='--cor'] { background: var(--cor); }
+.foto img { height: 100%; object-fit: cover; }
+.foto .prov { position: absolute; left: 8px; bottom: 8px; padding: 2px 7px; background: var(--bg); color: var(--fg); font: 400 12px/1.5 var(--font); }
+.foto[data-video]:not([data-video=''])::after { content: 'Assistir'; position: absolute; right: 8px; bottom: 8px; padding: 7px 12px; background: var(--fg); color: var(--bg); font: 500 14px/1 var(--font); }
+
+html:has(.view[open]) { overflow: hidden; }
+.view { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: var(--pad); border: 0; background: var(--bg); color: var(--fg); }
+.view[open] { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; }
+.view > img, .view__video { grid-column: 1 / -1; grid-row: 1; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.view > img[hidden] { display: none; }
+.view__video { border: 0; background: #000; }
+.view__text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
+.view__desc { font-size: 20px; line-height: 1.25; }
+.view__info { color: var(--dim); font-size: 14px; }
+.view__nav { display: flex; gap: 22px; }
+.view__nav button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--dim); font: 400 16px/1 var(--font); cursor: pointer; }
+.view__nav button:hover, .view__nav [data-fechar] { color: var(--fg); }
+@media (max-width: 760px) {
+  .view[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+  .view__nav { grid-row: 1; } .view__nav [data-fechar] { margin-left: auto; }
+  .view > img, .view__video { grid-row: 2; }
+  .view__video { height: auto; aspect-ratio: 16 / 9; max-height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+
+.menu nav button { border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+/* o que faço: lista curta dentro de Sobre ou Contato */
+.faz { display: grid; }
+.faz li { padding: 16px 0; border-top: 1px solid var(--linha); }
+.faz li:last-child { border-bottom: 1px solid var(--linha); }
+.faz h3 { font-size: clamp(21px, 1.7vw, 30px); line-height: 1.2; letter-spacing: -0.02em; }
+.faz p { margin: 2px 0 0; max-width: none; color: var(--dim); font-size: 17px; line-height: 1.4; letter-spacing: 0; }
+/* chave de claro e escuro: a bolinha desliza da lua para o sol */
+.chave { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: space-between; width: 68px; height: 36px; padding: 0 9px; border: 1px solid var(--fg); border-radius: 18px; background: transparent; color: var(--fg); cursor: pointer; }
+.chave::before { content: ''; position: absolute; left: 3px; top: 3px; width: 28px; height: 28px; border-radius: 50%; background: var(--fg); transition: transform 0.28s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.chave::after { content: ''; position: absolute; inset: -5px 0; }
+.chave[aria-checked='true']::before { transform: translateX(32px); }
+.chave svg { position: relative; width: 17px; height: 17px; transition: color 0.28s; }
+.chave[aria-checked='false'] svg:first-child, .chave[aria-checked='true'] svg:last-child { color: var(--bg); }
+.chave:hover { background: var(--linha); }
