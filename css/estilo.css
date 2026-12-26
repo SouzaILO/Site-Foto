@@ -7,6 +7,14 @@
 .menu nav { display: grid; justify-items: start; margin-top: 28px; font-size: 16px; }
 .menu nav a, .menu nav button { padding: 6px 0; }
 .menu .curto { display: none; } /* no celular o menu diz só Contato */
+.sub { display: grid; justify-items: start; padding: 0 0 6px 14px; font-size: 15px; } .menu nav .sub a { padding: 4px 0; }
+[hidden] { display: none !important; }
+/* com mouse, o submenu abre ao passar em Fotografia e fecha ao sair do menu (menu.js) */
+@media (min-width: 761px) and (hover: hover) {
+  .sub { max-height: 0; padding-bottom: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.22s ease, opacity 0.18s, visibility 0.22s; }
+  .sub-aberto .sub { max-height: 90px; opacity: 1; visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .sub { transition: none !important; } }
 .menu .btn { order: 3; margin-top: 16px; padding: 0 14px; }
 .menu .chave { order: 2; margin-top: 18px; }
 main, .rodape { margin-left: var(--lado); }
@@ -59,7 +67,14 @@ h3 { font-weight: 500; }
 .arquivo .foto { flex: none; width: min(70%, calc(84svh * var(--r))); aspect-ratio: var(--r); }
 .arquivo figcaption { max-width: 13em; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.3; text-wrap: balance; }
 .arquivo figure:nth-of-type(even) { flex-direction: row-reverse; } .arquivo figure:nth-of-type(even) figcaption { text-align: right; }
-.arquivo .p3 { padding-left: 16%; } .arquivo .p4 { padding-right: 14%; } .arquivo .p5 { padding-left: 6%; }
+/* no computador a foto fica um pouco para um lado e para o outro do centro, nunca encostada na borda */
+@media (min-width: 761px) {
+  .arquivo > figure { --esq: 3fr; --dir: 5fr; display: grid; grid-template-columns: minmax(0, var(--esq)) min(70%, calc(84svh * var(--r))) minmax(0, var(--dir)); align-items: end; }
+  .arquivo > figure:nth-of-type(even) { --esq: 5fr; --dir: 3fr; }
+  .arquivo > .p3 { --esq: 4fr; } .arquivo > .p4:nth-of-type(even) { --dir: 4fr; }
+  .arquivo > figure .foto { grid-area: 1 / 2; width: 100%; } .arquivo > figure figcaption { grid-area: 1 / 3; }
+  .arquivo > figure:nth-of-type(even) figcaption { grid-column: 1; justify-self: end; }
+}
 @media (min-width: 761px) and (max-width: 1100px) and (min-aspect-ratio: 11/10) { .sobre figure img { height: min(var(--foto), 34vw * 1.508); } .contato h2 { font-size: 4.7vw; } .sobre__texto > p { font-size: 20px; } }
 @media (max-width: 760px) {
   :root { --topo: 96px; }
@@ -67,6 +82,9 @@ h3 { font-weight: 500; }
   .menu { position: sticky; inset: 0 auto auto 0; width: 100%; height: var(--topo); flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; justify-content: space-between; padding: 0 var(--pad); background: var(--bg); }
   .menu .longo { display: none; } .menu .curto { display: inline; }
   .menu .btn { order: 1; margin: 0; } .menu .chave { order: 0; margin: 0 0 0 auto; } .menu { column-gap: 14px; } .menu nav { order: 2; display: flex; justify-content: space-between; width: 100%; margin: 0; font-size: clamp(13px, 3.9vw, 16px); }
+  /* no celular o submenu é uma segunda linha, só na página Fotografia */
+  .sub { display: none; } .na-fotografia { --topo: 128px; }
+  .na-fotografia .menu nav { flex-wrap: wrap; } .na-fotografia .sub { order: 1; display: flex; gap: 22px; width: 100%; padding: 0; font-size: inherit; }
   main, .rodape { margin-left: 0; }
   .tela, .arquivo, .rodape { padding-left: var(--pad); }
   .capa { padding-right: 0; }

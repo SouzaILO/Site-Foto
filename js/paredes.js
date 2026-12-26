@@ -16,12 +16,12 @@
     if (!paredes.length) return;
     const W = paredes[0].parentElement.clientWidth - (paredes[0].parentElement === parte ? parseFloat(getComputedStyle(parte).paddingLeft) + parseFloat(getComputedStyle(parte).paddingRight) : 0);
     // na tela inicial entram as fotos que enchem a tela; as outras ficam em Ver todas
-    const escolhe = paredes.map(p => !('rola' in parte.dataset) && !!p.closest('.tema'));
-    if (innerWidth <= 760) paredes.forEach((p, i) => { if (escolhe[i]) [...p.children].forEach((f, k) => { f.hidden = k >= 8; }); });
+    const escolhe = paredes.map(p => !('rola' in parte.dataset) && !!p.closest('.tema, .exibicao'));
+    if (innerWidth <= 760) paredes.forEach((p, i) => { if (escolhe[i]) [...p.children].forEach((f, k) => { f.hidden = k >= (p.closest('.exibicao') ? 10 : 8); }); });
     const prop = paredes.map((p, i) => [...p.children].filter(f => innerWidth > 760 || !f.hidden).map(f => +f.style.getPropertyValue('--r')));
     const linhasPara = (r, alvo) => Math.min(r.length, Math.max(1, Math.round(soma(r) * alvo / W)));
     const montar = alvo => prop.map(r => dividir(r, linhasPara(r, alvo)));
-    let escolha = montar(innerWidth <= 760 ? 190 : 320), escala = 1;
+    let escolha = montar(innerWidth <= 760 ? 190 : paredes.length === 1 ? 430 : 320), escala = 1;
     if (innerWidth > 760 && !('rola' in parte.dataset)) {
       // espaço que sobra na tela depois dos títulos
       const usado = soma(paredes.map(p => p.offsetHeight)), est = getComputedStyle(parte);
@@ -58,17 +58,19 @@
   };
   const tudo = () => partes.forEach(arrumar);
 
-  const botoes = [...document.querySelectorAll('.filtro button')];
-  botoes.forEach(b => b.addEventListener('click', e => {
-    if (e.isTrusted && document.querySelector('[data-rola]')) { history.replaceState(null, '', b.dataset.ver ? '#' + b.dataset.ver.toLowerCase() : location.pathname); scrollTo({ top: 0, behavior: 'instant' }); }
-    botoes.forEach(x => x.setAttribute('aria-pressed', x === b));
-    document.querySelectorAll('.tema').forEach(t => { t.hidden = !!b.dataset.ver && t.dataset.tema !== b.dataset.ver; });
-    tudo();
-  }));
-
-  // na página Fotografia, o endereço diz o tema: fotografia.html#retrato
-  const doTema = botoes.find(b => b.dataset.ver && '#' + b.dataset.ver.toLowerCase() === location.hash);
-  if (doTema && document.querySelector('[data-rola]')) doTema.click();
+  // o submenu escolhe o tema pelo endereço: fotografia.html#editorial, fotografia.html#retrato
+  const titulo = document.querySelector('.na-fotografia h1'), temas = [...document.querySelectorAll('.tema')];
+  const verTema = () => {
+    const tema = temas.find(t => '#' + t.dataset.tema.toLowerCase() === location.hash);
+    temas.forEach(t => { t.hidden = !!tema && t !== tema; t.querySelector('.tema__topo').hidden = !!tema; });
+    titulo.textContent = tema ? tema.querySelector('h3').textContent : 'Fotografia';
+    document.querySelectorAll('.menu nav a[href^="fotografia.html"]').forEach(a => {
+      const on = a.hash === (tema ? location.hash : '');
+      a.classList.toggle('is-on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  };
+  if (titulo) { verTema(); addEventListener('hashchange', () => { verTema(); scrollTo({ top: 0, behavior: 'instant' }); tudo(); }); }
 
   // ao chegar por um link (#sobre), encaixa de novo depois que as fotos se arrumam
   let mexeu = false;
