@@ -19,7 +19,8 @@
     const escolhe = paredes.map(p => !('rola' in parte.dataset) && !!p.closest('.tema, .exibicao'));
     if (innerWidth <= 760) paredes.forEach((p, i) => { if (escolhe[i]) [...p.children].forEach((f, k) => { f.hidden = k >= (p.closest('.exibicao') ? 10 : 8); }); });
     const prop = paredes.map((p, i) => [...p.children].filter(f => innerWidth > 760 || !f.hidden).map(f => +f.style.getPropertyValue('--r')));
-    const linhasPara = (r, alvo) => Math.min(r.length, Math.max(1, Math.round(soma(r) * alvo / W)));
+    const minimo = r => innerWidth > 760 && 'rola' in parte.dataset && paredes.length === 1 && r.length > 4 ? 2 : 1; // um tema com poucas fotos: duas linhas, sem sobra embaixo
+    const linhasPara = (r, alvo) => Math.min(r.length, Math.max(minimo(r), Math.round(soma(r) * alvo / W)));
     const montar = alvo => prop.map(r => dividir(r, linhasPara(r, alvo)));
     let escolha = montar(innerWidth <= 760 ? 190 : paredes.length === 1 ? 430 : 320), escala = 1;
     if (innerWidth > 760 && !('rola' in parte.dataset)) {
