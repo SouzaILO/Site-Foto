@@ -97,3 +97,14 @@ h3 { font-weight: 500; }
   .abertura { grid-template: "titulo" "foto" "texto" / minmax(0, 1fr); gap: 14px; } .abertura__foto img { height: min(38svh, 110vw); } .abertura__texto { font-size: 18px; }
 }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) { .capa { padding-right: 0; } }
+/* capa com foto horizontal de fundo claro: o nome fica escuro dentro da foto, nos vãos ao lado das modelos */
+.capa--larga { --nome-y: 36%; grid-template: auto auto / minmax(0, 1fr); align-content: center; justify-items: center; gap: 18px; padding-right: var(--pad); }
+.capa--larga .capa__foto { width: min(90%, calc((var(--alto) - 2 * var(--pad) - 50px) * 1.5)); }
+.capa--larga .capa__foto .foto { aspect-ratio: 3 / 2; }
+.capa--larga .nome { left: -5cqw; right: -5cqw; font-size: 13.5cqw; }
+.capa--larga .capa__sobre .nome { color: #111; }
+.capa--larga > p { position: static; max-width: none; text-align: center; }
+@media (max-width: 760px) {
+  .capa--larga { min-height: 0; padding: 20px 0 8px; gap: 14px; }
+  .capa--larga .capa__foto { width: 100%; } .capa--larga .nome { left: 3cqw; right: 3cqw; }
+}
