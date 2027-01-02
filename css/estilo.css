@@ -112,3 +112,9 @@ h3 { font-weight: 500; }
   .capa--larga { min-height: 0; padding: 20px 0 8px; gap: 14px; }
   .capa--larga .capa__foto { width: 100%; } .capa--larga .nome { left: 3cqw; right: 3cqw; }
 }
+/* aviso do contador de visitas (visitas.js) */
+.aviso { position: fixed; left: var(--pad); bottom: 28px; z-index: 6; display: flex; flex-direction: column; gap: 2px; width: calc(var(--lado) - var(--pad) - 14px); background: var(--bg); color: var(--fg); font-size: 14px; line-height: 1.35; }
+.aviso div { display: flex; gap: 18px; }
+.aviso button, .cookies { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.aviso button { min-height: 44px; font-weight: 500; } .aviso button:hover { text-decoration-thickness: 2px; }
+@media (max-width: 760px) { .aviso { flex-direction: row; align-items: center; justify-content: space-between; gap: 22px; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; padding: 4px 14px; border: 1px solid var(--linha); } }
