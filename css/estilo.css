@@ -17,6 +17,9 @@
 @media (prefers-reduced-motion: reduce) { .sub { transition: none !important; } }
 .menu .btn { order: 3; margin-top: 16px; padding: 0 14px; }
 .menu .chave { order: 2; margin-top: 18px; }
+/* login da agenda do estúdio: só na abertura da página inicial, no canto direito */
+.menu .entrar { position: fixed; top: 22px; right: var(--pad); padding: 6px 0; color: var(--fg); font-size: 16px; } .menu .entrar:hover { text-decoration: underline; text-underline-offset: 6px; }
+body:not(.na-capa) .entrar { display: none; }
 main, .rodape { margin-left: var(--lado); }
 .capa { padding-right: var(--lado); }
 .capa > p { left: 0; }
@@ -86,6 +89,7 @@ h3 { font-weight: 500; }
   .sub { display: none; } .na-fotografia { --topo: 128px; }
   .na-fotografia .menu nav { flex-wrap: wrap; } .na-fotografia .sub { order: 1; display: flex; gap: 22px; width: 100%; padding: 0; font-size: inherit; }
   main, .rodape { margin-left: 0; }
+  .menu .entrar { position: static; order: 1; padding: 12px 0; font-size: 15px; } .na-capa .menu:has(.entrar) .menu__nome { display: none; } .na-capa .menu:has(.entrar) .chave { margin: 0 auto 0 0; }
   .tela, .arquivo, .rodape { padding-left: var(--pad); }
   .capa { padding-right: 0; }
   .sobre { grid-template: "foto" "texto" "contato" "rodape" / minmax(0, 1fr); gap: 0; }
